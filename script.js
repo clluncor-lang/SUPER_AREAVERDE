@@ -1,3 +1,37 @@
+// ==========================================================================
+// 2. INICIALIZACIÓN INMEDIATA DEL MAPA Y CAPAS (CON SUPERZOOM HABILITAD
+// ==========================================================================
+
+// 1. Agregamos maxZoom: 22 al mapa base
+var map = L.map('map', {
+    maxZoom: 22 // Permite al usuario hacer zoom hasta nivel 22
+}).setView([-12.068, -77.08], 15);
+
+// Capa de satélite por defecto (Google Maps)
+var googleSatelite = L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+    subdomains: ['0', '1', '2', '3'],
+    maxNativeZoom: 20, // Nivel máximo de imágenes reales que tiene Google
+    maxZoom: 22,       // Forzamos a estirar digitalmente la imagen más allá del límite
+    attribution: '© Google Maps'
+}).addTo(map);
+
+// Capas alternativas secundarias
+var mapaNormal = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxNativeZoom: 19,
+    maxZoom: 22,
+    attribution: '© OpenStreetMap'
+}); 
+
+var esriSatelite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom: 18,
+    maxZoom: 22,
+    attribution: '© Esri'
+});
+
+// Inicializamos las capas de forma estándar
+var capaPuntosPUCP = L.layerGroup().addTo(map); 
+var capaReservasJardines = L.layerGroup().addTo(map);
+
 
 
 async function calcularAreaVerdePorZona() {

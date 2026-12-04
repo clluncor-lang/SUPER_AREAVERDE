@@ -5,20 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SUPER_AREAVERDE</title>
 
-  <!-- 1. Leaflet CSS -->
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-  />
+  <!-- 1. Leaflet CSS y tu CSS personalizado -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="icon" href="data:," />
 </head>
 <body>
-  <div id="map" style="height: 100vh;"></div>
+  <div id="map"></div>
 
-  <!-- 2. Leaflet JS first (and Turf.js if used in script.js) -->
+  <!-- 2. Leaflet JS y Turf.js v7 -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+  <script src="https://unpkg.com/@turf/turf@7/turf.min.js"></script>
 
-  <!-- 3. Your script after dependencies -->
-  <script defer src="./script.js"></script>
+  <!-- 3. Tu script después de las dependencias -->
+  <script src="./script.js?v=3"></script>
 </body>
 </html>

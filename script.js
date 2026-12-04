@@ -38,14 +38,14 @@
         // 2. INICIALIZACIÓN INMEDIATA DEL MAPA Y CAPAS (CON SUPERZOOM HABILITADO)
         // ==========================================================================
         var map = L.map('map', {
-            maxZoom: 22 // Permite al usuario hacer zoom hasta nivel 22
+            maxZoom: 22
         }).setView([-12.068, -77.08], 15);
 
         // Capa de satélite por defecto (Google Maps)
         var googleSatelite = L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
             subdomains: ['0', '1', '2', '3'],
-            maxNativeZoom: 20, // Nivel máximo de imágenes reales que tiene Google
-            maxZoom: 22,       // Forzamos a estirar digitalmente la imagen más allá del límite
+            maxNativeZoom: 20,
+            maxZoom: 22,
             attribution: '© Google Maps'
         }).addTo(map);
 
@@ -136,9 +136,13 @@
         // ==========================================================================
         try {
             const [resZonas, resVerdes] = await Promise.all([
-                fetch('./supervisoress (2).geojson'),
-                fetch('./jefe_de_grupo (1).json')
+                fetch('./supervisoress.geojson'),
+                fetch('./jefe_de_grupo.json')
             ]);
+
+            if (!resZonas.ok || !resVerdes.ok) {
+                throw new Error(`Error HTTP cargando archivos (${resZonas.status} / ${resVerdes.status})`);
+            }
 
             const zonasGeoJSON = await resZonas.json();
             const verdesGeoJSON = await resVerdes.json();
@@ -163,7 +167,7 @@
 
             // 1. Procesar y dibujar Áreas Verdes + calcular cruce con Zonas
             L.geoJSON(verdesGeoJSON, {
-                filter: (feature) => feature.geometry !== null, // Evita el registro null (índice 532)
+                filter: (feature) => feature.geometry !== null, // Evita el registro sin geometría
                 style: (feature) => {
                     const jefe = feature.properties.jefes;
                     return {
@@ -313,8 +317,13 @@
 
         } catch (error) {
             console.error('Error cargando las capas GeoJSON:', error);
+            document.getElementById('panel-resumen-zonas').innerHTML =
+                `<span style="color:#dc2626;">Error al cargar archivos. Revisa la consola (F12).</span>`;
         }
     }
+
+    iniciarMapa().catch(err => console.error('Error crítico al iniciar el mapa:', err));
+})();
 
     iniciarMapa().catch(err => console.error('Error crítico al iniciar el mapa:', err));
 })();

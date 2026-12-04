@@ -284,6 +284,3 @@ async function cargarCapasYEstadisticas() {
 }
 
 cargarCapasYEstadisticas();
-
-    iniciarMapa().catch(err => console.error('Error crítico al iniciar el mapa:', err));
-();

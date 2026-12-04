@@ -1,36 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mapa Áreas Verdes PUCP</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPER_AREAVERDE</title>
 
-    <!-- 1. CSS de Leaflet (en el <head>) -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
-    <!-- Opcional: evita el error 404 del favicon.ico en consola -->
-    <link rel="icon" href="data:,">
-
-    <style>
-        html, body, #map {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-        }
-    </style>
+  <!-- 1. Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
 </head>
 <body>
+  <div id="map" style="height: 100vh;"></div>
 
-    <div id="map"></div>
+  <!-- 2. Leaflet JS first (and Turf.js if used in script.js) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
 
-    <!-- 2. JS de Leaflet (DEBE ir antes que script.js) -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <!-- 3. JS de Turf.js (para el cruce espacial de áreas verdes) -->
-    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
-
-    <!-- 4. Tu script personalizado (SIEMPRE al final) -->
-    <script src="script.js"></script>
-
+  <!-- 3. Your script after dependencies -->
+  <script defer src="./script.js"></script>
 </body>
 </html>

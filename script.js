@@ -28,10 +28,6 @@ var esriSatelite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/serv
     attribution: '© Esri'
 });
 
-// Inicializamos las capas de forma estándar
-var capaPuntosPUCP = L.layerGroup().addTo(map); 
-var capaReservasJardines = L.layerGroup().addTo(map);
-
 
 
 async function calcularAreaVerdePorZona() {
